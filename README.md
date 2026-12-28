@@ -6,7 +6,7 @@ You can write a few lines, sketch the logic in pseudocode, or let the assistant 
 
 ## Quick start
 
-With Node.js and `npx` installed, run this from your project folder.
+Choose one setup method. If your assistant supports skills, run this from your project folder with Node.js and `npx` installed.
 
 ```bash
 npx skills add joyboy147/xplicode-agentic-skill
@@ -14,7 +14,7 @@ npx skills add joyboy147/xplicode-agentic-skill
 
 Choose your assistant if prompted. Add `-g` to use XpliCode across projects.
 
-If your assistant reads instruction files, the [Python installer](INSTALL.md#python-installer) supports Claude Code, Cursor, GitHub Copilot CLI and Gemini CLI. For Codex, it installs the skill and adds an activation rule.
+For Markdown instructions or a Codex activation rule, use the [Python installer](INSTALL.md#python-installer) instead.
 
 Open a fresh chat and ask for a feature in your project. For a notes app, try this.
 
@@ -27,13 +27,11 @@ In Hybrid mode, expect a question about a decision that affects your feature, li
 
 Download or clone this repository. With Python 3.9 or newer, run `python3 install.py` from the repository folder. You can also choose a custom Markdown file.
 
-Choose one installation method per assistant. See the [installation guide](INSTALL.md) for file locations, upgrades and troubleshooting.
+See the [installation guide](INSTALL.md) for file locations, upgrades and troubleshooting.
 
 </details>
 
 ## How it works
-
-Here’s how the offline editing request might play out.
 
 > **You** — Sync my edits when my phone comes back online.
 >
@@ -41,7 +39,7 @@ Here’s how the offline editing request might play out.
 >
 > **You** — If the version on the server has changed, keep both copies so I can choose later.
 
-Your assistant turns the first part of your rule into a check.
+The phone can detect a conflict with one comparison.
 
 ```js
 function hasConflict(baseVersion, serverVersion) {
@@ -59,7 +57,7 @@ With versions 4 and 4, `hasConflict` returns `false`. With 4 and 5, it returns `
 | **Learn** | Try a design, function or test yourself. The assistant offers hints and reviews your attempt. |
 | **Build** | The assistant implements and tests without pausing for lessons. |
 
-Type a mode name to switch. **“Build mode”** leaves your unfinished work alone. **“Build mode, finish this”** hands it over. Say **“Resume learning”** to return to your previous learning mode.
+Type a mode name to switch. **“Build mode”** leaves your unfinished work alone. **“Build mode, finish this”** asks the assistant to complete it. Say **“Resume learning”** to return to your previous learning mode.
 
 For an optional [learning log](LEARNING.md), say “You may update LEARNING.md in this project.”
 

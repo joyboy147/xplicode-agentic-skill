@@ -194,6 +194,31 @@ class Installation(TestCase):
             self.invoke("--target", "gemini", "--target", "custom", "--instructions", str(file))
         self.assertFalse((self.root / ".gemini").exists())
 
+    def test_mode_names_are_whole_words(self):
+        file = self.root / "rules.md"
+        for mode in ("Learn", "HYBRID", "Build"):
+            file.write_text(f"{mode} mode: use existing rules")
+            with self.subTest(mode=mode), self.assertRaises(ValueError):
+                install.plan(["custom"], custom=file)
+        file.write_text("Ask the team to build models.")
+        self.assertIn(file, install.plan(["custom"], custom=file))
+
+    def test_incomplete_activation_block(self):
+        path = self.source / "global-instructions.md"
+        for block in (install.START + b"\n" + install.END, self.block * 2,
+                      install.START + b"\n<!-- use $xplicode -->\n" + install.END,
+                      self.block.replace(b"$xplicode", b"$other")):
+            path.write_bytes(block)
+            with self.assertRaises(ValueError):
+                install.plan(["codex"])
+        self.assertEqual(self.rules.read_bytes(), self.original)
+
+    def test_dry_run_checks_parent(self):
+        with self.assertRaises(ValueError):
+            self.invoke("--target", "custom", "--instructions",
+                        str(self.rules / "missing" / "child.md"), "--dry-run")
+        self.assertEqual(self.rules.read_bytes(), self.original)
+
     def test_invalid_paths(self):
         for args in (["--target", "cursor"], ["--target", "custom"],
                      ["--target", "custom", "--instructions", "app.py"],

@@ -29,8 +29,6 @@ python3 install.py
 2. Supply a project folder or Markdown file if prompted.
 3. Review the paths and type `y` to install. Press Enter to cancel.
 
-If the installer misses your assistant, you can still select it manually.
-
 ### Installation options
 
 | Destination | Scope | What changes |
@@ -59,7 +57,7 @@ Remove `--dry-run` to apply the selection. If you already have XpliCode installe
 
 ## Verify and troubleshoot
 
-Open a fresh chat in the project where you installed XpliCode. Try the [notes app example](README.md#how-it-works) or a similar request in your own project.
+Check the skill picker or the [installed instructions](#installation-options). In a fresh project chat, try “Explain how this app handles one input. Don’t edit any files.” A helpful reply alone doesn’t confirm activation. If your assistant shows which skills it used, look for XpliCode there.
 
 | Problem | What to do |
 | --- | --- |
@@ -82,8 +80,8 @@ Switch to **Build mode** to skip teaching checkpoints in the current chat. For a
 
 **Python installer** — Back up the affected files before removing the installation.
 
-- **Instruction files** — remove only the section from `<!-- xplicode:start -->` through `<!-- xplicode:end -->`. Leave other instructions intact.
-- **Native skill** — remove the marked activation rule and move `~/.agents/skills/xplicode/` outside the skills directory to uninstall it.
-- **Cursor** — move the generated `.cursor/rules/xplicode.mdc` out of the rules folder after checking for later edits.
+- **Claude Code, Gemini CLI, Copilot CLI and custom Markdown** — remove only the section from `<!-- xplicode:start -->` through `<!-- xplicode:end -->`. Leave other instructions intact.
+- **Codex** — remove the marked XpliCode block from `AGENTS.md` and move `~/.agents/skills/xplicode/` outside the skills directory to uninstall it.
+- **Cursor** — move the entire generated `.cursor/rules/xplicode.mdc` file out of the rules folder after checking for later edits.
 
 Keep your learning log. Restore a backup only if it will not overwrite later changes. See [test scenarios and results](TESTS.md) for verification details and limitations.

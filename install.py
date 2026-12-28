@@ -85,6 +85,9 @@ def plan(keys, project=None, custom=None):
         if append and not block.startswith(START):
             raise ValueError("Missing instruction marker.")
         resolved = path.parent.resolve() / path.name
+        ancestor = next((d for d in path.parents if d.exists() or d.is_symlink()), None)
+        if ancestor is None or not ancestor.is_dir():
+            raise ValueError(f"Invalid destination directory: {path.parent}")
         if resolved in destinations:
             raise ValueError(f"Overlapping destinations: {path}")
         destinations.add(resolved)
@@ -93,7 +96,8 @@ def plan(keys, project=None, custom=None):
             if not append:
                 raise ValueError(f"Already present: {path}")
             old.decode("utf-8")
-            if b"\0" in old or any(k in old.lower() for k in (b"xplicode", b"hybrid mode", b"build mode")):
+            if b"\0" in old or b"xplicode" in old.lower() or re.search(
+                    rb"\b(?:learn|hybrid|build)[ \t]+mode\b", old, re.I):
                 raise ValueError(f"Review existing content before installing: {path}")
             if b"\r\n" in old:
                 block = block.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
@@ -110,7 +114,10 @@ def plan(keys, project=None, custom=None):
                 raise ValueError("Review AGENTS.override.md before installing.")
             policy = (source / "agents/openai.yaml").read_bytes()
             block = (SOURCE / "global-instructions.md").read_bytes()
-            if not valid_policy(policy) or not block.rstrip().endswith(END):
+            active = re.sub(rb"<!--.*?-->", b"", block, flags=re.S)
+            if (not valid_policy(policy) or not block.rstrip().endswith(END)
+                    or block.count(START) != 1 or block.count(END) != 1
+                    or not re.search(rb"\buse[ \t]+\$xplicode\b", active, re.I)):
                 raise ValueError("Incomplete activation policy or instructions.")
             add(folder / "SKILL.md", skill, False)
             add(folder / "agents/openai.yaml", policy, False)
