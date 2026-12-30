@@ -39,7 +39,7 @@ See the [installation guide](INSTALL.md) for file locations, upgrades and troubl
 >
 > **You** — If the version on the server has changed, keep both copies so I can choose later.
 
-The phone can detect a conflict with one comparison.
+The assistant uses your rule to write the first part of the feature and checks both cases.
 
 ```js
 function hasConflict(baseVersion, serverVersion) {
@@ -53,9 +53,11 @@ With versions 4 and 4, `hasConflict` returns `false`. With 4 and 5, it returns `
 
 | Mode | How you work together |
 | --- | --- |
-| **Hybrid** (default) | You make key decisions. The assistant handles routine code and tests. |
+| **Hybrid** (default) | Try a small part of a feature. The assistant handles routine work and explains what changed. |
 | **Learn** | Try a design, function or test yourself. The assistant offers hints and reviews your attempt. |
 | **Build** | The assistant implements and tests without pausing for lessons. |
+
+Say **“Let’s code”** to move from discussion to practice, or **“You write it, teach me”** to follow along without typing.
 
 Type a mode name to switch. **“Build mode”** leaves your unfinished work alone. **“Build mode, finish this”** asks the assistant to complete it. Say **“Resume learning”** to return to your previous learning mode.
 
